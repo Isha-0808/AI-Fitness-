@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Activity Tracker</title>
+    <style>
+        /* General Setup */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #101827; /* Dark Navy from your screenshot */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Card Container */
+        .activity-card {
+            background-color: #000000;
+            width: 100%;
+            max-width: 380px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #1f2937;
+        }
+
+        /* Header Image Placeholder */
+        .header-box {
+            height: 180px;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1000') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-icon {
+            background-color: #dfff00; /* Neon Green */
+            color: black;
+            padding: 10px;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .header-box h2 {
+            color: white;
+            margin: 0;
+            letter-spacing: 2px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+
+        /* Form Styling */
+        form {
+            padding: 30px 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            padding-left: 15px;
+            border-radius: 12px;
+            border: none;
+            background-color: #e5edff; /* Light blueish tint from your image */
+            box-sizing: border-box;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #8892b0;
+        }
+
+        /* Neon Button */
+        button {
+            background-color: #dfff00; /* Exact neon yellow/green */
+            color: black;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #c9e600;
+            transform: scale(0.98);
+        }
+
+        /* Date input specific fix */
+        input[type="date"] {
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="activity-card">
+        <div class="header-box">
+            <div class="logo-icon">⚡</div>
+            <h2>FITNESS</h2>
+        </div>
+
+        <form action="/activity" method="POST">
+            <div class="input-group">
+                <input type="number" name="steps" placeholder="Steps (e.g. 10000)" required>
+            </div>
+            
+            <div class="input-group">
+                <input type="text" name="distance" placeholder="Distance (e.g. 5 km)">
+            </div>
+            
+            <div class="input-group">
+                <input type="number" name="calories" placeholder="Calories Burned">
+            </div>
+            
+            <div class="input-group">
+                <input type="text" name="workout" placeholder="Workout Type (e.g. Legs)">
+            </div>
+
+            <div class="input-group">
+                <input type="number" name="duration" placeholder="Duration (minutes)">
+            </div>
+
+            <div class="input-group">
+                <input type="date" name="date" required>
+            </div>
+
+                        <button onclick="goNext()">Save Actvity</button>
+
+        </form>
+    </div>
+
+</body>
+</html>

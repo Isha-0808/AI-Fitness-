@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Set Your Goal</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 20px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .loss {
+            background: #ef4444;
+            color: white;
+        }
+
+        .gain {
+            background: #22c55e;
+            color: white;
+        }
+
+        .maintain {
+            background: #38bdf8;
+            color: white;
+        }
+
+        .option:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<form method="POST" action="/goal" class="card">
+        <h2>🎯 What's your goal?</h2>
+        <p class="subtitle">Choose your fitness journey</p>
+
+        <button type="submit" name="goal_type" value="loss" class="option loss">
+            🔻 Weight Loss
+        </button>
+
+        <button type="submit" name="goal_type" value="gain" class="option gain">
+            🔺 Weight Gain
+        </button>
+
+        <button type="submit" name="goal_type" value="maintain" class="option maintain">
+            ⚖️ Maintain Weight
+        </button>
+
+    </form>
+
+</div>
+
+<!-- ✅ SHOW RESULT ONLY AFTER SELECT -->
+{% if goal %}
+
+<div class="card" style="margin:20px auto; width:350px;">
+    <h2>Your Goal: {{ goal }}</h2>
+
+    <h3>🍽 Diet Plan</h3>
+    <p>{{ diet }}</p>
+
+    <h3>🏋️ Workout</h3>
+    <p>{{ workout }}</p>
+
+    <h3>🎥 Exercise Video</h3>
+    <iframe width="100%" height="200" src="{{ video }}"></iframe>
+
+    <h3>💬 Motivation</h3>
+    <p>{{ quote }}</p>
+</div>
+
+{% endif %}
+
+</body>
+</html>

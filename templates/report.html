@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Health Report</title>
+
+<style>
+body {
+    margin:0;
+    font-family:Arial;
+    background:#0a0a0a;
+    color:white;
+    padding:20px;
+}
+
+.container {
+    max-width:900px;
+    margin:auto;
+}
+
+.card {
+    background:#1a1a1a;
+    padding:20px;
+    margin-top:20px;
+    border-radius:12px;
+}
+
+.user-card {
+    background:linear-gradient(90deg,#1e3a8a,#059669);
+    padding:20px;
+    border-radius:15px;
+}
+
+input, select, button {
+    padding:10px;
+    margin:5px;
+    border-radius:8px;
+    border:none;
+}
+
+button {
+    background:#22c55e;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover {
+    background:#16a34a;
+}
+
+.score-good { color:green; }
+.score-mid { color:orange; }
+.score-bad { color:red; }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    
+
+
+<!-- 👤 USER PROFILE -->
+<div class="user-card">
+    <h2>👤 User Profile</h2>
+    <p>Name: {{ user.name }}</p>
+    <p>Age: {{ user.age }}</p>
+    <p>Gender: {{ user.gender }}</p>
+    <p>Height: {{ user.height }} cm</p>
+    <p>Weight: {{ user.weight }} kg</p>
+    <p>Blood Group: {{ user.blood_group }}</p>
+    <p>Email: {{ user.email }}</p>
+</div>
+
+<!-- 📅 FILTER -->
+<form method="GET">
+    <input type="date" name="date">
+
+    <select name="type">
+        <option value="">Latest</option>
+        <option value="weekly">Weekly</option>
+    </select>
+
+    <button type="submit">View Report</button>
+</form>
+
+<!-- 📊 REPORT LOOP -->
+{% for r in report %}
+
+<div class="card">
+    <h3>📅 {{ r.date }}</h3>
+
+    <p>❤️ Heart Rate: {{ r.heart_rate }} bpm</p>
+    <p>🩸 BP: {{ r.bp }}</p>
+    <p>💧 Water: {{ r.water }} L</p>
+    <p>😴 Sleep: {{ r.sleep }} hrs</p>
+    <p>🏃 Activity: {{ r.activity }}</p>
+
+    <p>🔥 Calories In: {{ r.calories_in }}</p>
+    <p>🔥 Calories Out: {{ r.calories_out }}</p>
+
+    <hr>
+
+    <!-- 📊 SCORE -->
+    {% if r.score >= 80 %}
+        <p class="score-good">✅ Score: {{ r.score }} (Good Health)</p>
+    {% elif r.score >= 50 %}
+        <p class="score-mid">⚠️ Score: {{ r.score }} (Need Improvement)</p>
+    {% else %}
+        <p class="score-bad">❌ Score: {{ r.score }} (Poor Lifestyle)</p>
+    {% endif %}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitals Tracker</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #101827; /* Dark Navy Background */
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .vitals-card {
+            background-color: #000000;
+            width: 100%;
+            max-width: 380px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #1f2937;
+        }
+
+        .header-box {
+            height: 160px;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1505022610485-0249ba5b3675?q=80&w=1000') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-icon {
+            background-color: #dfff00;
+            color: black;
+            padding: 8px 14px;
+            font-weight: bold;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+
+        .header-box h2 {
+            color: white;
+            margin: 0;
+            letter-spacing: 2px;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+
+        form {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            background-color: #e5edff; /* Light bluish tint from your screenshot */
+            box-sizing: border-box;
+            font-size: 0.95rem;
+            outline: none;
+            color: #333;
+        }
+
+        input::placeholder {
+            color: #7f8c8d;
+        }
+
+        label {
+            color: #8892b0;
+            font-size: 0.8rem;
+            margin-left: 5px;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        /* Submit Button */
+       button {
+            background-color: #dfff00; /* Exact neon yellow/green */
+            color: black;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #c9e600;
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="vitals-card">
+        <div class="header-box">
+            <div class="logo-icon">♥</div>
+            <h2>HEALTH VITALS</h2>
+        </div>
+
+        <form action="/vitals" method="POST">
+            <div class="input-group">
+                <input type="number" name="heart" placeholder="Heart Rate (BPM)" required>
+            </div>
+            
+            <div class="input-group">
+                <input type="text" name="bp" placeholder="Blood Pressure (e.g. 120/80)">
+            </div>
+            
+            <div class="input-group">
+                <input type="text" name="weight" placeholder="Weight (kg)">
+            </div>
+            
+            <div class="input-group">
+                <input type="text" name="sleep" placeholder="Sleep Duration (e.g. 8 hrs)">
+            </div>
+
+            <div class="input-group">
+                <input type="text" name="water" placeholder="Water Intake (e.g. 3 Liters)">
+            </div>
+
+            <div class="input-group">
+                <label>Recording Date</label>
+                <input type="date" name="date" required>
+            </div>
+
+            <button onclick="goNext()">Save Vitals</button>
+
+        </form>
+    </div>
+
+</body>
+</html>

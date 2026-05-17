@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diet Log - Mobile App</title>
+    <style>
+        :root {
+            --bg-color: #1a1c24;
+            --card-bg: #252833;
+            --input-bg: #ffffff;
+            --accent: #f0e665; /* Yellow button color */
+            --text-light: #ffffff;
+            --text-dark: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #2c3e50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .app-container {
+            width: 350px;
+            background-color: var(--bg-color);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            padding-bottom: 30px; /* Space at bottom */
+        }
+
+        .header-image {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&q=80&w=400');
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .header-image h1 {
+            color: white;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        .form-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .input-group label {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        select, input {
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            background-color: var(--input-bg);
+            font-size: 0.9rem;
+            outline: none;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* CENTERED & POSITIONED BUTTON */
+        .btn-container {
+            text-align: center;
+            width: 100%;
+            margin-top: 40px; /* Button ko thoda niche karne ke liye */
+        }
+
+        button {
+            background-color: #dfff00; /* Exact neon yellow/green */
+            color: black;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #c9e600;
+            transform: scale(0.98);
+        }
+
+        #diet-preference-container, #custom-food-container {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header-image">
+        <div style="background: var(--accent); padding: 5px; border-radius: 8px;">🍎</div>
+        <h1>DIET LOG</h1>
+    </div>
+
+    <form action="/diet" method="POST" class="form-content">
+        
+        <div class="input-group">
+            <label for="meal-name">Meal Name</label>
+            <select id="meal-name" name="meal" onchange="updateFoodOptions()" required>
+                <option value="">Select Meal Type</option>
+                <option value="breakfast">Breakfast</option>
+                <option value="lunch">Lunch</option>
+                <option value="dinner">Dinner</option>
+            </select>
+        </div>
+
+        <div id="diet-preference-container" style="display: none;" class="input-group">
+            <label>Diet Preference</label>
+            <select id="diet-type" name="diet_preference" onchange="updateFoodOptions()">
+                <option value="veg">Veg</option>
+                <option value="non-veg">Non-Veg</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label for="food-items">Food Items</label>
+            <select id="food-items" name="food" onchange="checkOtherOption()" required>
+                <option value="">Select Food Item</option>
+            </select>
+        </div>
+
+        <div id="custom-food-container" style="display: none;" class="input-group">
+            <label>What did you eat?</label>
+            <input type="text" id="custom-food" name="custom_food" placeholder="Enter food name">
+        </div>
+
+        <div class="input-group">
+            <label>Date</label>
+            <input type="date" name="date" required>
+        </div>
+
+        <div class="btn-container">
+            
+            
+    <button onclick="goNext()">Save Diet</button>
+
+        </div>
+        
+    </form>
+</div>
+
+<script>
+    const foodData = {
+        breakfast: {
+            all: ["Oats with Berries", "Scrambled Eggs", "Pancakes", "Fruit Bowl", "Poha", "Upma"]
+        },
+        lunch: {
+            veg: ["Paneer Tikka Masala", "Dal Tadka with Rice", "Mix Veg Salad", "Vegetable Biryani"],
+            nonveg: ["Chicken Curry", "Fish Fry", "Egg Curry", "Chicken Salad"]
+        },
+        dinner: {
+            veg: ["Vegetable Soup", "Stir-fry Tofu", "Whole Wheat Roti & Sabzi", "Quinoa Salad"],
+            nonveg: ["Grilled Chicken Breast", "Mutton Stew", "Lemon Garlic Fish", "Chicken Soup"]
+        }
+    };
+
+    function updateFoodOptions() {
+        const mealType = document.getElementById('meal-name').value;
+        const dietType = document.getElementById('diet-type').value;
+        const dietContainer = document.getElementById('diet-preference-container');
+        const foodSelect = document.getElementById('food-items');
+        
+        document.getElementById('custom-food-container').style.display = 'none';
+
+        if (mealType === 'lunch' || mealType === 'dinner') {
+            dietContainer.style.display = 'flex';
+            const key = dietType === 'veg' ? 'veg' : 'nonveg';
+            populateDropdown(foodSelect, foodData[mealType][key]);
+        } 
+        else if (mealType === 'breakfast') {
+            dietContainer.style.display = 'none';
+            populateDropdown(foodSelect, foodData.breakfast.all);
+        } 
+        else {
+            dietContainer.style.display = 'none';
+            foodSelect.innerHTML = '<option value="">Select Food Item</option>';
+        }
+    }
+
+    function populateDropdown(selectElement, items) {
+        selectElement.innerHTML = '<option value="">Select Food Item</option>';
+        items.forEach(item => {
+            let opt = document.createElement('option');
+            opt.value = item.toLowerCase();
+            opt.innerHTML = item;
+            selectElement.appendChild(opt);
+        });
+
+        let otherOpt = document.createElement('option');
+        otherOpt.value = "other";
+        otherOpt.innerHTML = "Other (Type below)";
+        selectElement.appendChild(otherOpt);
+    }
+
+    function checkOtherOption() {
+        const foodSelect = document.getElementById('food-items');
+        const customFoodContainer = document.getElementById('custom-food-container');
+        
+        if (foodSelect.value === 'other') {
+            customFoodContainer.style.display = 'flex';
+            document.getElementById('custom-food').focus();
+        } else {
+            customFoodContainer.style.display = 'none';
+        }
+    }
+</script>
+
+</body>
+</html>

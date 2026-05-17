@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Your Account - Fitness App</title>
+
+    <style>
+        /* SAME CSS (unchanged) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?fm=jpg&q=60&w=3000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            background: rgba(15, 15, 15, 0.85);
+            backdrop-filter: blur(10px);
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 40px 30px;
+            width: 350px;
+            text-align: center;
+        }
+
+        .otp-inputs {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .otp-inputs input {
+            width: 40px;
+            height: 40px;
+            font-size: 1.5rem;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .verify-button {
+            background-color: #ecd52c;
+            padding: 15px;
+            width: 100%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Enter OTP</h2>
+
+    <!-- ✅ FORM ADDED -->
+    <form action="/verify_otp" method="POST">
+
+        <div class="otp-inputs">
+            <input type="text" maxlength="1" class="otp-box">
+            <input type="text" maxlength="1" class="otp-box">
+            <input type="text" maxlength="1" class="otp-box">
+            <input type="text" maxlength="1" class="otp-box">
+            <input type="text" maxlength="1" class="otp-box">
+            <input type="text" maxlength="1" class="otp-box">
+        </div>
+
+        <!-- ✅ Hidden input (final OTP yaha jayega) -->
+        <input type="hidden" name="otp" id="finalOtp">
+
+        <button type="submit" class="verify-button">Verify</button>
+
+    </form>
+
+</div>
+
+<script>
+    const inputs = document.querySelectorAll(".otp-box");
+    const finalOtp = document.getElementById("finalOtp");
+
+    // Auto move to next box
+    inputs.forEach((input, index) => {
+        input.addEventListener("input", () => {
+            if (input.value.length === 1 && index < inputs.length - 1) {
+                inputs[index + 1].focus();
+            }
+        });
+    });
+
+    // Before submit → combine OTP
+    document.querySelector("form").addEventListener("submit", function () {
+        let otp = "";
+        inputs.forEach(input => otp += input.value);
+        finalOtp.value = otp;
+    });
+</script>
+
+</body>
+</html>

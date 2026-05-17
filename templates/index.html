@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Home Page</title>
+    <style>
+        /* General Styles */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #000; /* Black background fallback */
+            color: white;
+        }
+
+        /* Hero Container */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            /* Replace the URL below with your actual image path */
+            background: linear-gradient(to right, rgba(0,0,0,0.7) 20%, transparent 80%), 
+                        url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070') no-repeat center center/cover;
+        }
+
+        /* Content Wrapper */
+        .content-box {
+            padding-left: 10%;
+            max-width: 500px;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            font-weight: 800;
+            text-transform: capitalize;
+        }
+
+        /* Login Button */
+        .btn-login {
+            display: inline-block;
+            background-color: #b08d79; /* Matching the brown tone in your image */
+            color: white;
+            padding: 15px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-login:hover {
+            background-color: #967461;
+            transform: translateY(-2px);
+        }
+
+        /* Create Account Link */
+        .signup-text {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #cccccc;
+        }
+
+        .signup-text a {
+            color: #ffffff;
+            text-decoration: underline;
+            font-weight: 500;
+        }
+
+        .signup-text a:hover {
+            color: #b08d79;
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .content-box { padding: 0 20px; text-align: center; margin: 0 auto; }
+            .hero-section { background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('your-image.jpg') center center/cover; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero-section">
+        <div class="content-box">
+            <h1>Become the <br> Best Version <br> of Yourself</h1>
+            
+            <a href="/login" class="btn-login">LOGIN</a>
+            
+            <p class="signup-text">
+                If you don't have an account, <a href="/register">create account</a>
+            </p>
+        </div>
+    </section>
+
+</body>
+</html>
